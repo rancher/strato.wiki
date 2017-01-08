@@ -1,0 +1,5 @@
+During the build process all strato.yml files are processed and then compiled into an index.yml file. Certain pieces of a strato.yml file, such as `exclude` and `subpackages`, aren't needed after the build process. These keys are therefore not included in the resulting index.yml. Currently its main purpose is to let strato know which dependencies to install. It can be used for features such as search in the future.
+
+The information in index.yml could also be contained in the packages themselves, but I think the experience is better this way. Dependencies can be resolved all from one file which makes it easy to implement. It also makes packages bundles include only the files needed for their installation.
+
+Rather than caching metadata like many other package managers, strato reads index.yml again for each operation.
